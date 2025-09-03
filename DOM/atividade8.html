@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Barra de Progresso Automática</title>
+  <style>
+    #container {
+      width: 100%;
+      background-color: #eee;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 30px;
+      margin-top: 20px;
+    }
+
+    #progress {
+      width: 0%;
+      height: 100%;
+      background-color: #4caf50;
+      transition: width 0.2s ease;
+    }
+
+    #percent {
+      margin-top: 10px;
+      font-family: sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Barra de Progresso</h2>
+  <div id="container">
+    <div id="progress"></div>
+  </div>
+  <div id="percent">0%</div>
+
+  <script>
+    let progress = 0;
+    const progressBar = document.getElementById("progress");
+    const percentText = document.getElementById("percent");
+
+    const interval = setInterval(() => {
+      if (progress >= 100) {
+        clearInterval(interval);
+      } else {
+        progress += 1;
+        progressBar.style.width = progress + "%";
+        percentText.textContent = progress + "%";
+      }
+    }, 100); // Atualiza a cada 100ms
+  </script>
+
+</body>
+</html>

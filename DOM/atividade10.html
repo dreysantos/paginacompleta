@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>atividade 1</title>
+    <style>
+        #fonte {
+            font-size: 15pt;
+        }
+
+        .descricao {
+            font-size: 15pt;
+            color: indigo;
+
+        }
+        .continuacao{
+            font-size: 15pt;
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="fonte">Uma Promise é um proxy para um valor não necessariamente conhecido quando a promise é criada. <br>
+        Ele permite que você associe manipuladores ao valor de sucesso ou motivo de falha de uma ação assíncrona.
+        <br>Isso permite que métodos assíncronos retornem valores como métodos síncronos: <br>em vez de retornar
+        imediatamente o valor final, o método assíncrono retorna uma promise para fornecer o valor em algum momento no
+        futuro.
+
+        <br>
+
+    </h1>
+    <br>
+
+    <p class="descricao">Uma Promise está em um destes estados: <br>
+
+        pending: estado inicial, nem cumprido nem rejeitado <br>
+        fulfilled: significa que a operação foi concluída com sucesso. <br>
+        rejected: significa que a operação falhou. </p>
+
+    <script>
+        /*
+           const minhaPromise = new Promise((resolve, reject) => {
+         setTimeout(() => {
+           resolve("foo");
+         }, 300);
+       });
+       
+       minhaPromise
+         .then(handleFulfilledA, handleRejectedA)
+         .then(handleFulfilledB, handleRejectedB)
+         .then(handleFulfilledC, handleRejectedC);
+         */
+    </script>
+    <p class="continuacao">
+        Manipular uma promise rejeitada em cada <br> .then() <br> tem consequências mais adiante na cadeia de promises. Às vezes
+        não há escolha, porque um erro deve ser tratado imediatamente. Nesses casos, devemos lançar um erro de algum
+        tipo para manter o estado de erro na cadeia. Por outro lado, na ausência de uma necessidade imediata, é mais
+        simples deixar de fora o tratamento de erros até uma instrução  <br>
+        .catch() <br> 
+        final. um <br> .catch() <br>é realmente apenas um
+        <br> .then()  <br>
+        sem um slot para uma função de retorno de chamada para o caso em que a promise é cumprida.
+    </p>
+
+</body>
+
+</html>

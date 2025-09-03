@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consulta CEP</title>
+  <link rel="stylesheet" href=".//css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>Consulta CEP</h1>
+  <input type="text" id="cep" placeholder="Digite o CEP" maxlength="9">
+  <button onclick="consultarCEP()">Consultar</button>
+  <div id="resultado"></div>
+</div>
+
+<script>
+  // Função assíncrona para consultar o CEP
+  async function consultarCEP() {
+    const cep = document.getElementById('cep').value.replace('-', '').trim();
+
+    // Verificando se o CEP tem 8 caracteres (formato válido)
+    if (cep.length !== 8) {
+      document.getElementById('resultado').innerText = 'CEP inválido';
+      document.getElementById('resultado').classList.add('erro');
+      return;
+    }
+
+    try {
+      // Fazendo a requisição para a API ViaCEP
+      const res = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+      const data = await res.json();
+
+      // Verificando se houve erro na resposta da API
+      if (data.erro) {
+        document.getElementById('resultado').innerText = 'CEP não encontrado';
+        document.getElementById('resultado').classList.add('erro');
+      } else {
+        // Exibindo o resultado no formato: logradouro, bairro, cidade e estado
+        document.getElementById('resultado').innerText = `${data.logradouro}, ${data.bairro}, ${data.localidade} - ${data.uf}`;
+        document.getElementById('resultado').classList.remove('erro');
+      }
+    } catch (error) {
+      // Exibindo uma mensagem caso haja erro na requisição
+      document.getElementById('resultado').innerText = 'Erro ao consultar o CEP. Tente novamente mais tarde.';
+      document.getElementById('resultado').classList.add('erro');
+    }
+  }
+</script>
+
+</body>
+</html>

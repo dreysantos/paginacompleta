@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cronômetro</title>
+</head>
+<body>
+    <h2>Cronômetro</h2>
+    <p id="tempo">00:00:00</p>
+    <button id="btnIniciar">Iniciar</button>
+    <button id="btnParar">Parar</button>
+
+    <script>
+        let contador = 0;
+        let intervalo;
+
+        const paragrafo = document.getElementById("tempo");
+        const btnIniciar = document.getElementById("btnIniciar");
+        const btnParar = document.getElementById("btnParar");
+
+        const iniciar = () => {
+            intervalo = setInterval(() => {
+                paragrafo.innerText = contador;
+                contador++;
+            });
+        };
+        const parar = () => {
+            clearInterval(intervalo);
+        };
+        btnIniciar.addEventListener("click", iniciar);
+        btnParar.addEventListener("click", parar);
+    </script>
+
+</body>
+</html>
